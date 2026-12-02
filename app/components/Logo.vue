@@ -4,6 +4,6 @@
       <path d="M5 0.5H17.5V13L13 17.5H0.5V5Z" fill="none" stroke="currentColor" stroke-width="1" />
       <rect x="6" y="6" width="6" height="6" fill="var(--signal)" />
     </svg>
-    <span>Haritina<span class="text-(--signal)">.dev</span></span>
+    <span>Haritina<span class="text-(--signal-text)">.dev</span></span>
   </div>
 </template>

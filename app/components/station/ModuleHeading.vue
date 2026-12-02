@@ -1,16 +1,21 @@
 <script setup lang="ts">
-/** En-tête de module : numéro de module au pochoir sur la ligne du titre, description à droite. */
+/**
+ * En-tête de module : numéro de module au pochoir sur la ligne du titre.
+ * Par défaut la description se place à droite (alignée sur le haut du bloc titre) ;
+ * `stacked` la place sous le titre, pour les modules en colonne (contact).
+ */
 defineProps<{
   code: string
-  title: string
+  title?: string
   description?: string
   headingId?: string
+  stacked?: boolean
 }>()
 </script>
 
 <template>
-  <div class="grid gap-6 lg:grid-cols-12 lg:gap-8 items-end">
-    <div class="lg:col-span-6 flex items-end gap-4">
+  <div :class="stacked ? 'flex flex-col gap-6' : 'grid gap-6 lg:grid-cols-12 lg:gap-8 items-start'">
+    <div class="flex items-center gap-4" :class="{ 'lg:col-span-6': !stacked }">
       <span class="module-code shrink-0" aria-hidden="true">
         <span class="stencil block leading-none mb-1">MOD</span>
         <span class="block font-stencil text-[3.25rem] leading-[0.8] text-(--ink-3)">{{ code }}</span>
@@ -19,7 +24,11 @@ defineProps<{
         <slot name="title">{{ title }}</slot>
       </h2>
     </div>
-    <p v-if="description" class="lg:col-span-6 measure text-(--ink-2) text-base leading-relaxed text-pretty">
+    <p
+      v-if="description"
+      class="measure text-(--ink-2) text-base leading-relaxed text-pretty"
+      :class="{ 'lg:col-span-6 lg:pt-[1.1rem]': !stacked }"
+    >
       {{ description }}
     </p>
   </div>

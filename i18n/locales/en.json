@@ -7,6 +7,13 @@
       "experiences": "Experiences",
       "contact": "Contact",
       "testimonials": "Testimonials"
+    },
+    "controls": {
+      "theme": "Theme",
+      "light": "Light theme",
+      "dark": "Dark theme",
+      "language": "Language",
+      "top": "Back to top"
     }
   },
   "home": {
@@ -62,7 +69,8 @@
           "title": "Tools & Workflow",
           "description": "A solid development environment with Git, GitHub, CI/CD, testing, and continuous optimization tools."
         }
-      }
+      },
+      "marker": "Systems"
     },
     "experiences": {
       "title": "Experiences",
@@ -88,6 +96,10 @@
       },
       "actions": {
         "more": "See more"
+      },
+      "markers": {
+        "stack": "Stack",
+        "live": "Live"
       }
     },
     "single": {

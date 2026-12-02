@@ -2,6 +2,7 @@
 const localePath = useLocalePath()
 const { t, locale, setLocale } = useI18n()
 const active = useActiveSection()
+const colorMode = useColorMode()
 
 // Plan de pont : chaque lien porte le numéro de son module sur la page d'accueil.
 const items = computed(() => [
@@ -12,6 +13,11 @@ const items = computed(() => [
   { id: 'temoignages', code: '04', label: t('navigation.links.testimonials') },
   { id: 'contact', code: '05', label: t('navigation.links.contact') },
 ].map(item => ({ ...item, to: localePath(`/#${item.id}`) })))
+
+const themes = computed(() => [
+  { value: 'light', icon: 'lucide-sun', label: t('navigation.controls.light') },
+  { value: 'dark', icon: 'lucide-moon', label: t('navigation.controls.dark') },
+] as const)
 </script>
 
 <template>
@@ -22,6 +28,7 @@ const items = computed(() => [
       root: 'bg-(--hull) backdrop-blur-none border-b border-(--line) h-16',
       container: 'max-w-[1320px] gap-6',
       center: 'hidden lg:flex',
+      right: 'gap-2',
       toggle: 'rounded-none',
       content: 'bg-(--hull)',
     }"
@@ -39,25 +46,50 @@ const items = computed(() => [
         :class="{ 'is-active': active === item.id }"
         :aria-current="active === item.id ? 'location' : undefined"
       >
-        <span class="font-mono text-[0.6875rem] tabular-nums text-(--ink-3) group-[.is-active]:text-(--signal)">{{ item.code }}</span>
+        <span class="font-mono text-[0.6875rem] tabular-nums text-(--ink-3) group-[.is-active]:text-(--signal-text)">{{ item.code }}</span>
         <span>{{ item.label }}</span>
       </NuxtLink>
     </nav>
 
     <template #right>
-      <UColorModeButton color="neutral" variant="ghost" class="rounded-none" />
-      <div class="flex items-center h-8 shadow-[inset_0_0_0_1px_var(--line)]" role="group" aria-label="Langue / Language">
-        <button
-          v-for="code in (['fr', 'en'] as const)"
-          :key="code"
-          type="button"
-          class="h-8 w-9 font-mono text-[0.6875rem] uppercase tracking-wider transition-colors"
-          :class="locale === code ? 'bg-(--ink) text-(--hull)' : 'text-(--ink-2) hover:text-(--ink)'"
-          :aria-pressed="locale === code"
-          @click="setLocale(code)"
-        >
-          {{ code }}
-        </button>
+      <!-- Panneau de commande : thème + langue dans une même plaque biseautée -->
+      <div class="ctrl chamfer chamfer-xs chamfer-hull">
+        <div class="ctrl-group" role="group" :aria-label="t('navigation.controls.theme')">
+          <ClientOnly>
+            <button
+              v-for="theme in themes"
+              :key="theme.value"
+              type="button"
+              class="ctrl-btn"
+              :class="{ 'is-on': colorMode.value === theme.value }"
+              :aria-pressed="colorMode.value === theme.value"
+              :aria-label="theme.label"
+              :title="theme.label"
+              @click="colorMode.preference = theme.value"
+            >
+              <UIcon :name="theme.icon" class="size-4" />
+            </button>
+            <template #fallback>
+              <span v-for="theme in themes" :key="theme.value" class="ctrl-btn" aria-hidden="true">
+                <UIcon :name="theme.icon" class="size-4" />
+              </span>
+            </template>
+          </ClientOnly>
+        </div>
+        <span class="ctrl-rule" aria-hidden="true" />
+        <div class="ctrl-group" role="group" :aria-label="t('navigation.controls.language')">
+          <button
+            v-for="code in (['fr', 'en'] as const)"
+            :key="code"
+            type="button"
+            class="ctrl-btn font-mono text-[0.6875rem] uppercase tracking-wider"
+            :class="{ 'is-on': locale === code }"
+            :aria-pressed="locale === code"
+            @click="setLocale(code)"
+          >
+            {{ code }}
+          </button>
+        </div>
       </div>
     </template>
 
@@ -74,6 +106,19 @@ const items = computed(() => [
         </NuxtLink>
       </nav>
     </template>
+
+    <!-- Languette de coque : plaque à bords coupés à 45° accrochée sous l'arête du header -->
+    <template #bottom>
+      <svg class="hull-tab" viewBox="0 0 360 9" preserveAspectRatio="xMinYMin meet" aria-hidden="true" focusable="false">
+        <path class="tab-fill" d="M0 0H360L351 9H9Z" />
+        <path class="tab-edge" d="M0 0L9 9H351L360 0" />
+        <g class="tab-hatch">
+          <path d="M320 2h4l-5 5h-4z" />
+          <path d="M328 2h4l-5 5h-4z" />
+          <path d="M336 2h4l-5 5h-4z" />
+        </g>
+      </svg>
+    </template>
   </UHeader>
 </template>
 
@@ -82,8 +127,8 @@ const items = computed(() => [
 .deck-link::after {
   content: "";
   position: absolute;
-  left: 0.875rem;
-  right: 0.875rem;
+  left: 0.75rem;
+  right: 0.75rem;
   bottom: -1px;
   height: 2px;
   background: var(--signal);
@@ -97,8 +142,70 @@ const items = computed(() => [
 .deck-link.is-active::after {
   transform: scaleX(1);
 }
+
+/* Panneau de commande */
+.ctrl {
+  --cut: 7px;
+  --chamfer-line: var(--line-strong);
+  display: flex;
+  align-items: stretch;
+  height: 2.25rem;
+  padding: 3px;
+}
+.ctrl-group {
+  display: flex;
+  gap: 2px;
+}
+.ctrl-rule {
+  width: 1px;
+  margin: 4px 5px;
+  background: var(--line);
+}
+.ctrl-btn {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  color: var(--ink-2);
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ctrl-btn:hover {
+  color: var(--ink);
+  background: var(--panel);
+}
+.ctrl-btn.is-on {
+  background: var(--ink);
+  color: var(--hull);
+}
+.ctrl-btn:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: -2px;
+}
+
+/* Languette sous le header */
+/* Alignée sur le bord gauche du conteneur (sous le logo), à l'écart du placage du hero à droite */
+.hull-tab {
+  position: absolute;
+  left: max(1rem, calc((100% - 1320px) / 2 + 2rem));
+  top: 100%;
+  width: min(360px, 60vw);
+  height: 9px;
+  pointer-events: none;
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hull-tab { left: 1.5rem; }
+}
+.tab-fill { fill: var(--panel-2); }
+.tab-edge {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.tab-hatch { fill: var(--line-strong); }
+
 @media (prefers-reduced-motion: reduce) {
-  .deck-link::after {
+  .deck-link::after,
+  .ctrl-btn {
     transition: none;
   }
 }

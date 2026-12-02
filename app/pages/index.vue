@@ -57,20 +57,23 @@ useSeoMeta({
 </script>
 
 <template>
-  <div class="hull-grid">
+  <div>
     <!-- MOD-00 · Accueil : plaque d'identité + hublot -->
-    <section id="hero" aria-labelledby="hero-title" class="border-b border-(--line)">
-      <div class="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 pt-6 pb-14 sm:pt-10 lg:pt-16 lg:pb-20">
-        <div class="grid gap-7 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-10 items-start">
+    <section id="hero" aria-labelledby="hero-title" class="relative isolate">
+      <div class="hero-plating-top" aria-hidden="true">
+        <StationPlating variant="hero-top" />
+      </div>
+      <div class="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 pt-6 pb-10 sm:pt-10 lg:pt-16 lg:pb-14">
+        <div class="grid gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] xl:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-10 items-start">
           <div class="order-2 lg:order-1 lg:pt-10 min-w-0 flex flex-col">
-            <h1 id="hero-title" class="order-1 text-[clamp(2.25rem,3.6vw,3.25rem)] font-semibold leading-[1.04] tracking-[-0.025em]">
+            <h1 id="hero-title" tabindex="-1" class="order-1 outline-none text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.04] tracking-[-0.025em]">
               <span v-for="(part, i) in taglineParts" :key="i" class="block">{{ part }}<span class="text-(--signal)">.</span></span>
             </h1>
             <p class="order-3 lg:order-2 mt-7 measure text-lg text-(--ink-2) leading-relaxed text-pretty">
               {{ t('home.hero.description') }}
             </p>
 
-            <div class="order-2 lg:order-3 mt-6 lg:mt-9 flex flex-wrap gap-3">
+            <div class="order-2 lg:order-3 mt-5 lg:mt-9 flex flex-wrap gap-3">
               <NuxtLink :to="localePath('/#contact')" class="hatch-btn hatch-btn-primary">
                 {{ t('home.hero.links.contact') }}
                 <UIcon name="lucide-arrow-down-right" class="size-4" />
@@ -108,7 +111,11 @@ useSeoMeta({
       <div class="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 pb-24">
         <StationModuleHeading code="01" heading-id="competences-title" :title="t('home.skills.title')" :description="t('home.skills.description')" />
 
-        <div class="chamfer mt-14" style="--cut: 22px">
+        <div class="chamfer hud mt-14" style="--cut: 22px">
+          <div class="marker-bar stencil px-6 py-3 sm:px-8" aria-hidden="true">
+            <span>MOD-01</span>
+            <span>{{ t('home.skills.marker') }} <span class="text-(--ink)">{{ pad(skills.length) }}</span></span>
+          </div>
           <dl class="spec-table">
             <div v-for="skill in skills" :key="skill.key" class="spec-row grid gap-2 md:grid-cols-12 md:gap-8 px-6 py-5 sm:px-8">
               <dt class="md:col-span-4 text-lg font-semibold leading-snug">{{ skill.title }}</dt>
@@ -137,7 +144,7 @@ useSeoMeta({
             <div class="md:col-span-3 flex md:flex-col gap-x-4 gap-y-2 flex-wrap pl-8 md:pl-0">
               <span class="log-node" :class="{ 'is-ongoing': experience.ongoing }" aria-hidden="true" />
               <span class="stencil text-(--ink-2)">LOG-{{ pad(experiences.length - i) }}</span>
-              <span class="font-mono text-xs tabular-nums inline-flex items-center gap-2" :class="experience.ongoing ? 'text-(--signal)' : 'text-(--ink)'">
+              <span class="font-mono text-xs tabular-nums inline-flex items-center gap-2" :class="experience.ongoing ? 'text-(--signal-text)' : 'text-(--ink)'">
                 <span v-if="experience.ongoing" class="size-1.5 bg-(--signal)" aria-hidden="true" />{{ experience.date }}
               </span>
             </div>
@@ -160,19 +167,19 @@ useSeoMeta({
       <div class="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 pb-24">
         <StationModuleHeading code="04" heading-id="temoignages-title" :title="t('home.testimonials.title')" :description="t('home.testimonials.description')" />
 
-        <ul class="mt-14 grid gap-4 md:grid-cols-2 xl:grid-cols-3 items-start">
+        <ul class="mt-14 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           <li
             v-for="(testimonial, i) in testimonials"
             :key="testimonial.id"
-            class="chamfer chamfer-sm chamfer-hull"
+            class="chamfer chamfer-hull hud"
             :class="{ 'xl:col-span-2': i === 0 }"
           >
-            <figure class="p-6 sm:p-7">
+            <figure class="flex h-full flex-col p-6 sm:p-7">
               <UIcon name="ri-double-quotes-l" class="size-5 text-(--signal)" aria-hidden="true" />
-              <blockquote class="mt-4 leading-relaxed text-pretty" :class="i === 0 ? 'text-xl xl:text-2xl font-medium leading-snug' : 'text-[1.0625rem]'">
+              <blockquote class="mt-4 mb-6 leading-relaxed text-pretty" :class="i === 0 ? 'text-xl xl:text-2xl font-medium leading-snug' : 'text-base'">
                 {{ testimonial.content }}
               </blockquote>
-              <figcaption class="mt-6 pt-4 border-t border-(--line) flex items-center gap-3">
+              <figcaption class="mt-auto min-h-[4.75rem] pt-4 border-t border-(--line) flex items-start gap-3">
                 <span class="chamfer chamfer-xs grid size-10 shrink-0 place-items-center font-mono text-xs text-(--ink)" aria-hidden="true">
                   {{ initials(testimonial.name) }}
                 </span>
@@ -189,10 +196,26 @@ useSeoMeta({
 
     <!-- MOD-05 · Contact -->
     <ContactSection />
+
+    <!-- Ascenseur de pont : retour au module 00 -->
+    <StationElevator />
   </div>
 </template>
 
 <style scoped>
+/* Placage du module 00 : grappe en haut à droite, sous le header */
+.hero-plating-top {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  width: min(52vw, 720px);
+  height: 56px; /* tient dans la marge haute du hero (lg:pt-16) : rien ne passe dessous */
+}
+@media (max-width: 1023px) {
+  .hero-plating-top { display: none; }
+}
+
 /* Tableau de spécifications : une ligne par système, traits 1px */
 .spec-row + .spec-row {
   border-top: 1px solid var(--line);

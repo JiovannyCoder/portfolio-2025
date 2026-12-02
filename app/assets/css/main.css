@@ -60,8 +60,8 @@
   --ink-3: #6b7280;         /* marquages (4.8:1 sur blanc) */
   --line: #d6dce4;          /* traits de structure */
   --line-strong: #9aa4b2;   /* traits appuyés */
-  --grid: #eef1f5;          /* grille de coque */
-  --signal: #0284c7;        /* repère cyan */
+  --signal: #0284c7;        /* repère cyan : traits, repères, formes */
+  --signal-text: #0369a1;   /* même cyan, assombri pour le petit texte (5.9:1 sur blanc) */
   --signal-ink: #ffffff;
 
   --ui-bg: var(--hull);
@@ -78,7 +78,6 @@
   --ui-primary: var(--signal);
   --ui-radius: 0px;
 
-  --hull-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M24 0H0V24' fill='none' stroke='%23eef1f5' stroke-width='1'/%3E%3C/svg%3E");
 }
 
 .dark {
@@ -90,11 +89,10 @@
   --ink-3: #8592a3;
   --line: #263243;
   --line-strong: #44546a;
-  --grid: #141c27;
   --signal: #38bdf8;
+  --signal-text: #38bdf8;
   --signal-ink: #07131d;
 
-  --hull-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M24 0H0V24' fill='none' stroke='%23141c27' stroke-width='1'/%3E%3C/svg%3E");
 }
 
 /* ---------- Browser surfaces ---------- */
@@ -109,7 +107,7 @@ body {
   font-feature-settings: "tnum" 0;
 }
 ::selection {
-  background: var(--signal);
+  background: var(--signal-text);
   color: var(--signal-ink);
 }
 :focus-visible {
@@ -137,10 +135,40 @@ html {
     color: var(--ink-3);
   }
 
-  .hull-grid {
-    background-color: var(--hull);
-    background-image: var(--hull-grid);
-    background-position: -1px -1px;
+  /*
+   * Équerres HUD : deux repères en L sur les coins non biseautés (haut-droit, bas-gauche).
+   * Tracés par masque pour suivre la couleur des tokens.
+   */
+  .hud::after {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    pointer-events: none;
+    background: var(--hud-color, var(--line-strong));
+    -webkit-mask:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M0 0.5H11.5V12' fill='none' stroke='%23000'/%3E%3C/svg%3E") top right / 12px 12px no-repeat,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M0.5 0V11.5H12' fill='none' stroke='%23000'/%3E%3C/svg%3E") bottom left / 12px 12px no-repeat;
+    mask:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M0 0.5H11.5V12' fill='none' stroke='%23000'/%3E%3C/svg%3E") top right / 12px 12px no-repeat,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M0.5 0V11.5H12' fill='none' stroke='%23000'/%3E%3C/svg%3E") bottom left / 12px 12px no-repeat;
+  }
+
+  /* Barre de repères : ligne de micro-marquages en tête de plaque */
+  .marker-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .marker-bar > * + *::before {
+    content: "";
+    display: inline-block;
+    width: 1px;
+    height: 0.75em;
+    margin-right: 1rem;
+    vertical-align: -0.05em;
+    background: var(--line-strong);
   }
 
   /*
@@ -195,7 +223,7 @@ html {
     color: var(--hull);
   }
   .hatch-btn-primary:hover {
-    background: var(--signal);
+    background: var(--signal-text);
     color: var(--signal-ink);
   }
   /* Secondaire : trait 1px biseauté (couche extérieure = trait, ::before = remplissage) */
@@ -216,11 +244,11 @@ html {
   }
   .hatch-btn-secondary:hover {
     background: var(--signal);
-    color: var(--signal);
+    color: var(--signal-text);
   }
   .hatch-btn:focus-visible {
     outline: none;
-    background: var(--signal);
+    background: var(--signal-text);
   }
   .hatch-btn-primary:focus-visible {
     color: var(--signal-ink);

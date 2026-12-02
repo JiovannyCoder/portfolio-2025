@@ -84,16 +84,11 @@ const input = {
     <div class="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 pb-24">
       <div class="grid gap-12 lg:grid-cols-12 lg:gap-10">
         <div class="lg:col-span-5">
-          <div class="flex items-end gap-4">
-            <span class="module-code shrink-0 self-end pr-4 border-r border-(--line)" aria-hidden="true">
-              <span class="stencil block leading-none mb-1">MOD</span>
-              <span class="block font-stencil text-[3.25rem] leading-[0.8] text-(--ink-3)">05</span>
-            </span>
-            <h2 id="contact-title" class="text-[clamp(2rem,3.4vw,3rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-balance">
+          <StationModuleHeading code="05" heading-id="contact-title" :description="$t('contact.description')" stacked>
+            <template #title>
               <span v-for="(line, i) in $t('contact.title').split(/\s+—\s+/)" :key="i" class="block">{{ line }}</span>
-            </h2>
-          </div>
-          <p class="mt-6 measure text-(--ink-2) leading-relaxed text-pretty">{{ $t('contact.description') }}</p>
+            </template>
+          </StationModuleHeading>
 
           <ul class="mt-10 border-t border-(--line)">
             <li v-for="channel in channels" :key="channel.href" class="border-b border-(--line)">
@@ -105,7 +100,7 @@ const input = {
               >
                 <span class="min-w-0">
                   <span class="block stencil">{{ channel.label }}</span>
-                  <span class="block truncate font-medium group-hover:text-(--signal)">{{ channel.value }}</span>
+                  <span class="block truncate font-medium group-hover:text-(--signal-text)">{{ channel.value }}</span>
                 </span>
                 <UIcon :name="channel.icon" class="size-5 text-(--ink-3) group-hover:text-(--signal)" />
               </a>
@@ -114,8 +109,8 @@ const input = {
         </div>
 
         <div class="lg:col-span-7">
-          <div class="chamfer" style="--cut: 22px">
-            <UForm :schema="schema" :state="state" class="grid gap-5 sm:grid-cols-2 px-5 py-8 sm:p-8" @submit="onSubmit">
+          <div class="chamfer hud" style="--cut: 22px">
+            <UForm :schema="schema" :state="state" class="grid gap-5 sm:grid-cols-2 px-5 pt-10 pb-8 sm:px-8 sm:pt-12 sm:pb-9" @submit="onSubmit">
               <UFormField :label="$t('contact.form.name.label')" name="name" size="xl" :ui="field">
                 <UInput v-model="state.name" autocomplete="name" class="w-full" :ui="input" />
               </UFormField>
