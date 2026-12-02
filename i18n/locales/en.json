@@ -5,7 +5,8 @@
       "skills": "Skills",
       "projects": "Projects",
       "experiences": "Experiences",
-      "contact": "Contact"
+      "contact": "Contact",
+      "testimonials": "Testimonials"
     }
   },
   "home": {
@@ -16,6 +17,20 @@
       "links": {
         "contact": "Contact Me",
         "projects": "My Projects"
+      },
+      "plate": {
+        "name": "Name",
+        "role": "Role",
+        "roleValue": "Full-stack developer",
+        "stack": "Stack",
+        "base": "Base"
+      },
+      "viewer": {
+        "label": "Selected projects",
+        "view": "View",
+        "caseStudy": "Case study",
+        "live": "Live site",
+        "noImage": "Preview unavailable"
       }
     },
     "skills": {
@@ -137,7 +152,8 @@
           "e_commerce": "Small E-commerce",
           "custom_websites": "Custom Web Applications",
           "dashboards": "Dashboards & Analytics"
-        }
+        },
+        "placeholder": "Choose a service"
       },
       "description": {
         "label": "Description",
@@ -157,9 +173,17 @@
         "title": "Message sent!",
         "description": "Your message has been sent successfully! We will get back to you soon."
       }
+    },
+    "channels": {
+      "phone": "Phone",
+      "email": "Email",
+      "linkedin": "LinkedIn"
     }
   },
   "footer": {
     "title": "Created by Haritina Jiovanny"
+  },
+  "station": {
+    "dock": "Docking"
   }
 }

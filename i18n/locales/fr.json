@@ -5,7 +5,8 @@
       "skills": "Compétences",
       "projects": "Projets",
       "experiences": "Expériences",
-      "contact": "Contact"
+      "contact": "Contact",
+      "testimonials": "Témoignages"
     }
   },
   "home": {
@@ -16,6 +17,20 @@
       "links": {
         "contact": "Me Contacter",
         "projects": "Mes Projets"
+      },
+      "plate": {
+        "name": "Nom",
+        "role": "Rôle",
+        "roleValue": "Développeur full-stack",
+        "stack": "Stack",
+        "base": "Base"
+      },
+      "viewer": {
+        "label": "Projets réalisés",
+        "view": "Vue",
+        "caseStudy": "Étude de cas",
+        "live": "Site en ligne",
+        "noImage": "Aperçu indisponible"
       }
     },
     "skills": {
@@ -110,7 +125,7 @@
     }
   },
   "contact": {
-    "title": "Un projet en tête ? — Parlons-en",
+    "title": "Un projet en tête ? — Parlons-en",
     "description": "Le design efficace ne fait pas que séduire : il convertit. Une expérience utilisateur solide transforme l’intérêt en engagement durable.",
     "form": {
       "name": {
@@ -137,7 +152,8 @@
           "e_commerce": "Mini E-commerce",
           "custom_websites": "Applications Web Sur-Mesure",
           "dashboards": "Dashboards & Analytics"
-        }
+        },
+        "placeholder": "Choisissez un service"
       },
       "description": {
         "label": "Description",
@@ -157,9 +173,17 @@
         "title": "Message envoyé !",
         "description": "Votre message a bien été envoyé ! Nous vous répondrons bientôt."
       }
+    },
+    "channels": {
+      "phone": "Téléphone",
+      "email": "Email",
+      "linkedin": "LinkedIn"
     }
   },
   "footer": {
     "title": "Créé par Haritina Jiovanny"
+  },
+  "station": {
+    "dock": "Amarrage"
   }
 }

@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T12:00:00Z",
+  "title": "Design System: Haritina.dev",
+  "extensions": {
+    "colorMeta": {
+      "signal":      { "role": "primary", "displayName": "Cyan signal", "canonical": "#0284c7", "dark": "#38bdf8", "tonalRamp": ["#082f49", "#0c4a6e", "#075985", "#0369a1", "#0284c7", "#38bdf8", "#7dd3fc", "#e0f2fe"] },
+      "signal-ink":  { "role": "primary", "displayName": "Encre sur signal", "canonical": "#ffffff", "dark": "#07131d", "tonalRamp": ["#07131d", "#0c1118", "#263243", "#44546a", "#9aa4b2", "#d6dce4", "#f4f6f9", "#ffffff"] },
+      "hull":        { "role": "neutral", "displayName": "Coque", "canonical": "#ffffff", "dark": "#0c1118", "tonalRamp": ["#0c1118", "#131a24", "#1a2330", "#263243", "#d6dce4", "#e9edf2", "#f4f6f9", "#ffffff"] },
+      "panel":       { "role": "neutral", "displayName": "Panneau technique", "canonical": "#f4f6f9", "dark": "#131a24", "tonalRamp": ["#0c1118", "#131a24", "#1a2330", "#263243", "#d6dce4", "#e9edf2", "#f4f6f9", "#ffffff"] },
+      "panel-2":     { "role": "neutral", "displayName": "Panneau enfoncé", "canonical": "#e9edf2", "dark": "#1a2330", "tonalRamp": ["#0c1118", "#131a24", "#1a2330", "#263243", "#d6dce4", "#e9edf2", "#f4f6f9", "#ffffff"] },
+      "ink":         { "role": "neutral", "displayName": "Encre", "canonical": "#111827", "dark": "#e7ecf3", "tonalRamp": ["#030712", "#111827", "#1f2937", "#374151", "#4b5563", "#6b7280", "#d1d5db", "#f3f4f6"] },
+      "ink-2":       { "role": "neutral", "displayName": "Encre secondaire", "canonical": "#4b5563", "dark": "#a6b1c0", "tonalRamp": ["#030712", "#111827", "#1f2937", "#374151", "#4b5563", "#6b7280", "#d1d5db", "#f3f4f6"] },
+      "ink-3":       { "role": "neutral", "displayName": "Marquage", "canonical": "#6b7280", "dark": "#8592a3", "tonalRamp": ["#030712", "#111827", "#1f2937", "#374151", "#4b5563", "#6b7280", "#d1d5db", "#f3f4f6"] },
+      "line":        { "role": "neutral", "displayName": "Trait de structure", "canonical": "#d6dce4", "dark": "#263243", "tonalRamp": ["#0c1118", "#141c27", "#263243", "#44546a", "#9aa4b2", "#d6dce4", "#eef1f5", "#f4f6f9"] },
+      "line-strong": { "role": "neutral", "displayName": "Trait appuyé", "canonical": "#9aa4b2", "dark": "#44546a", "tonalRamp": ["#0c1118", "#141c27", "#263243", "#44546a", "#9aa4b2", "#d6dce4", "#eef1f5", "#f4f6f9"] },
+      "grid":        { "role": "neutral", "displayName": "Grille de coque", "canonical": "#eef1f5", "dark": "#141c27", "tonalRamp": ["#0c1118", "#141c27", "#263243", "#44546a", "#9aa4b2", "#d6dce4", "#eef1f5", "#f4f6f9"] }
+    },
+    "typographyMeta": {
+      "display":     { "displayName": "Display", "purpose": "Accroche du module 00 uniquement, une phrase par ligne, point final en cyan." },
+      "headline":    { "displayName": "Titre de module", "purpose": "Titres de module, à côté du numéro pochoir." },
+      "module-code": { "displayName": "Numéro de module", "purpose": "Numéro pochoir (Saira Stencil One) en couleur marquage (ink-3), sous le marquage MOD." },
+      "title":       { "displayName": "Titre d'entrée", "purpose": "Projets (1.75rem), postes (1.25rem), compétences et nom du projet dans le hublot (1.125rem)." },
+      "body-lead":   { "displayName": "Chapô", "purpose": "Description du module 00, 62ch max." },
+      "body":        { "displayName": "Corps", "purpose": "Descriptions et textes, 62ch max, text-pretty." },
+      "button":      { "displayName": "Commande", "purpose": "Libellés des boutons de sas." },
+      "label":       { "displayName": "Marquage pochoir", "purpose": "Codes MOD/LOG, numéros de navigation, clés, dates, libellés de formulaire ; capitales, chiffres tabulaires." }
+    },
+    "shapes": [
+      { "name": "chamfer-xl", "value": "22px", "purpose": "Grands panneaux : compétences, formulaire." },
+      { "name": "chamfer", "value": "14px", "purpose": "Coupe par défaut de .chamfer." },
+      { "name": "chamfer-btn", "value": "10px", "purpose": "Boutons de sas." },
+      { "name": "chamfer-sm", "value": "8px", "purpose": "Plaques, légende du hublot, cadres de projets, témoignages." },
+      { "name": "chamfer-xs", "value": "5px", "purpose": "Vignettes du rail, pastilles d'initiales." },
+      { "name": "porthole", "value": "44px (octogone complet)", "purpose": "Hublot, iris, icône du logo." }
+    ],
+    "shadows": [
+      { "name": "hairline-inset", "value": "inset 0 0 0 1px var(--line)", "purpose": "Contour d'1px des étiquettes et du commutateur de langue ; pas une élévation. Aucune ombre portée dans le système." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Courbe unique de toutes les transitions." },
+      { "name": "duration-control", "value": "180ms", "purpose": "Couleur des boutons de sas." },
+      { "name": "duration-thumb", "value": "220ms", "purpose": "Opacité et désaturation des vignettes du rail." },
+      { "name": "duration-nav", "value": "320ms", "purpose": "Déroulé du trait cyan sous le lien de navigation actif." },
+      { "name": "duration-frame", "value": "600ms", "purpose": "Zoom 1.03 de la capture au survol d'un cadre de projet." },
+      { "name": "duration-iris", "value": "620ms", "purpose": "Iris octogonal du hublot (moment orchestré unique) ; fondu de 200ms en mouvement réduit." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ],
+    "notYetMigrated": ["/projets", "/projets/[slug]", "404 ([...slug].vue)"]
+  },
+  "components": [
+    {
+      "name": "Bouton de sas primaire",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Action principale unique d'un groupe (Me contacter, Envoyer).",
+      "html": "<button class=\"ds-hatch ds-hatch-primary\">Me contacter <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m7 7 10 10\"/><path d=\"M17 7v10H7\"/></svg></button>",
+      "css": ".ds-hatch { --cut: 10px; display: inline-flex; align-items: center; gap: 0.625rem; min-height: 3rem; padding: 0 1.375rem; border: none; font-family: Saira, ui-sans-serif, system-ui, sans-serif; font-weight: 600; font-size: 0.9375rem; letter-spacing: 0.01em; cursor: pointer; clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut)); transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-hatch-primary { background: var(--ink, #111827); color: var(--hull, #ffffff); } .ds-hatch-primary:hover, .ds-hatch-primary:focus-visible { outline: none; background: var(--signal, #0284c7); color: var(--signal-ink, #ffffff); }"
+    },
+    {
+      "name": "Bouton de sas secondaire",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Trait biseauté d'1px pour les actions secondaires (Mes projets, Voir plus).",
+      "html": "<button class=\"ds-hatch2\">Mes projets <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-hatch2 { --cut: 10px; position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 0.625rem; min-height: 3rem; padding: 0 1.375rem; border: none; cursor: pointer; font-family: Saira, ui-sans-serif, system-ui, sans-serif; font-weight: 600; font-size: 0.9375rem; letter-spacing: 0.01em; background: var(--line-strong, #9aa4b2); color: var(--ink, #111827); clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut)); transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-hatch2::before { --inner: calc(var(--cut) - 0.586px); content: \"\"; position: absolute; inset: 1px; z-index: -1; background: var(--hull, #ffffff); clip-path: polygon(var(--inner) 0, 100% 0, 100% calc(100% - var(--inner)), calc(100% - var(--inner)) 100%, 0 100%, 0 var(--inner)); } .ds-hatch2:hover { background: var(--signal, #0284c7); color: var(--signal, #0284c7); } .ds-hatch2:focus-visible { outline: none; background: var(--signal, #0284c7); }"
+    },
+    {
+      "name": "Étiquette de stack",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Technologie d'un projet ou type de contrat ; statique.",
+      "html": "<span class=\"ds-tag\">Laravel</span> <span class=\"ds-tag\">Nuxt</span>",
+      "css": ".ds-tag { display: inline-flex; align-items: center; height: 1.5rem; padding: 0 0.5rem; font-family: 'Martian Mono', ui-monospace, monospace; font-size: 0.6875rem; letter-spacing: 0.02em; color: var(--ink-2, #4b5563); background: var(--hull, #ffffff); box-shadow: inset 0 0 0 1px var(--line, #d6dce4); }"
+    },
+    {
+      "name": "Champ de formulaire",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Champ Nuxt UI restylé : sans rayon, contour 1px, focus 2px signal ; libellé en marquage.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Email</span><input class=\"ds-input\" type=\"email\" placeholder=\"vous@exemple.com\"></label>",
+      "css": ".ds-field { display: grid; gap: 0.5rem; } .ds-field-label { font-family: 'Martian Mono', ui-monospace, monospace; font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2, #4b5563); } .ds-input { height: 2.75rem; padding: 0 0.75rem; border: none; border-radius: 0; font: inherit; font-family: Saira, ui-sans-serif, system-ui, sans-serif; background: var(--hull, #ffffff); color: var(--ink, #111827); box-shadow: inset 0 0 0 1px var(--line, #d6dce4); } .ds-input:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--signal, #0284c7); }"
+    },
+    {
+      "name": "Plan de pont",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Navigation numérotée par module ; le module courant reçoit un trait cyan de 2px sur l'arête basse.",
+      "html": "<nav class=\"ds-deck\"><a class=\"ds-deck-link is-active\" href=\"#\"><span class=\"ds-deck-code\">00</span>Accueil</a><a class=\"ds-deck-link\" href=\"#\"><span class=\"ds-deck-code\">01</span>Compétences</a><a class=\"ds-deck-link\" href=\"#\"><span class=\"ds-deck-code\">02</span>Projets</a></nav>",
+      "css": ".ds-deck { display: flex; height: 4rem; border-bottom: 1px solid var(--line, #d6dce4); background: var(--hull, #ffffff); } .ds-deck-link { position: relative; display: flex; align-items: center; gap: 0.5rem; padding: 0 0.75rem; font-family: Saira, ui-sans-serif, system-ui, sans-serif; font-size: 0.9375rem; font-weight: 500; color: var(--ink-2, #4b5563); text-decoration: none; transition: color 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-deck-link:hover, .ds-deck-link.is-active { color: var(--ink, #111827); } .ds-deck-code { font-family: 'Martian Mono', ui-monospace, monospace; font-size: 0.6875rem; color: var(--ink-3, #6b7280); } .ds-deck-link.is-active .ds-deck-code { color: var(--signal, #0284c7); } .ds-deck-link::after { content: \"\"; position: absolute; left: 0.875rem; right: 0.875rem; bottom: -1px; height: 2px; background: var(--signal, #0284c7); transform: scaleX(0); transform-origin: left; transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-deck-link.is-active::after { transform: scaleX(1); } .ds-deck-link:focus-visible { outline: 2px solid var(--signal, #0284c7); outline-offset: 2px; }"
+    },
+    {
+      "name": "Panneau biseauté",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Conteneur de contenu : trait 1px, deux coins opposés coupés à 45°, remplissage panneau.",
+      "html": "<div class=\"ds-chamfer\"><p class=\"ds-chamfer-title\">Backend</p><p class=\"ds-chamfer-body\">API robustes avec Laravel, Eloquent et Sanctum.</p></div>",
+      "css": ".ds-chamfer { --cut: 14px; position: relative; isolation: isolate; padding: 2rem; background: var(--line, #d6dce4); color: var(--ink, #111827); clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut)); } .ds-chamfer::before { --inner: calc(var(--cut) - 0.586px); content: \"\"; position: absolute; inset: 1px; z-index: -1; background: var(--panel, #f4f6f9); clip-path: polygon(var(--inner) 0, 100% 0, 100% calc(100% - var(--inner)), calc(100% - var(--inner)) 100%, 0 100%, 0 var(--inner)); } .ds-chamfer:hover { background: var(--signal, #0284c7); } .ds-chamfer-title { margin: 0; font-family: Saira, sans-serif; font-size: 1.125rem; font-weight: 600; } .ds-chamfer-body { margin: 0.5rem 0 0; font-family: Saira, sans-serif; color: var(--ink-2, #4b5563); line-height: 1.625; max-width: 62ch; }"
+    },
+    {
+      "name": "Bande d'amarrage",
+      "kind": "custom",
+      "refersTo": "dock-band",
+      "description": "Séparateur entre deux modules : collier double trait et plaque biseautée AMARRAGE xx → yy.",
+      "html": "<div class=\"ds-dock\"><div class=\"ds-dock-collar\"></div><div class=\"ds-dock-plate\">AMARRAGE 00<span class=\"ds-dock-arrow\"> → </span>01</div></div>",
+      "css": ".ds-dock { position: relative; display: flex; justify-content: center; align-items: center; height: 6.5rem; } .ds-dock-collar { position: absolute; left: 0; right: 0; top: 50%; height: 9px; transform: translateY(-50%); border-top: 1px solid var(--line-strong, #9aa4b2); border-bottom: 1px solid var(--line-strong, #9aa4b2); background-image: repeating-linear-gradient(90deg, var(--line-strong, #9aa4b2) 0 1px, transparent 1px 48px); } .ds-dock-plate { --cut: 8px; position: relative; padding: 0.5rem 1.25rem; font-family: 'Martian Mono', ui-monospace, monospace; font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2, #4b5563); background: var(--hull, #ffffff); box-shadow: inset 0 0 0 1px var(--line-strong, #9aa4b2); clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut)); } .ds-dock-arrow { color: var(--signal, #0284c7); }"
+    },
+    {
+      "name": "En-tête de module",
+      "kind": "custom",
+      "refersTo": "module-heading",
+      "description": "Numéro pochoir sous le marquage MOD, trait vertical 1px, titre de module.",
+      "html": "<div class=\"ds-modhead\"><span class=\"ds-modhead-code\"><span class=\"ds-modhead-mod\">MOD</span><span class=\"ds-modhead-num\">01</span></span><h2 class=\"ds-modhead-title\">Compétences</h2></div>",
+      "css": ".ds-modhead { display: flex; align-items: flex-end; gap: 1rem; } .ds-modhead-code { padding-right: 1rem; border-right: 1px solid var(--line, #d6dce4); } .ds-modhead-mod { display: block; margin-bottom: 0.25rem; font-family: 'Martian Mono', ui-monospace, monospace; font-size: 0.6875rem; letter-spacing: 0.08em; line-height: 1; color: var(--ink-3, #6b7280); } .ds-modhead-num { display: block; font-family: 'Saira Stencil One', Saira, sans-serif; font-size: 3.25rem; line-height: 0.8; color: var(--ink-3, #6b7280); } .ds-modhead-title { margin: 0; font-family: Saira, sans-serif; font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.02em; color: var(--ink, #111827); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "La station orbitale",
+    "overview": "Le site est une station qu'on traverse module par module. Chaque section est un module numéroté (MOD-00 à MOD-05), relié au suivant par un anneau d'amarrage ; le premier module est un hublot octogonal qui montre le travail réel. La matière est celle d'un plan technique : coque blanche, panneaux gris très pâles, traits de structure d'1px, coins biseautés à 45°, marquages pochoir en monospace. La densité est mesurée, éditoriale côté texte (colonne de 62ch) et technique côté repères.\n\nUn seul repère de couleur, le cyan signal, porte l'état actif, la position et les ponctuations. Tout le reste est encre sur coque. La profondeur vient du trait et du ton des panneaux, jamais de l'ombre. Le mode clair est la référence ; le mode sombre en est dérivé token par token, avec la même structure. Le mouvement suit une seule courbe ease-out exponentielle, avec un moment orchestré : l'iris octogonal du hublot.",
+    "keyCharacteristics": [
+      "Coque blanche, panneaux tonals, encre quasi noire, un seul accent cyan.",
+      "Traits de structure d'1px partout ; aucun rayon, aucune ombre portée.",
+      "Coins biseautés à 45° (deux coins opposés) comme silhouette de tout conteneur et bouton.",
+      "Marquages pochoir en Martian Mono capitales espacées ; numéros de module en Saira Stencil One.",
+      "Grille de coque de 24px en fond, très pâle.",
+      "Modules reliés par des bandes d'amarrage, navigation numérotée comme un plan de pont."
+    ],
+    "rules": [
+      { "name": "The One Signal Rule", "body": "Le cyan est le seul accent. Il marque l'actif, la position ou l'interaction ; il ne remplit jamais une surface au repos et ne sert jamais de décor.", "section": "colors" },
+      { "name": "The Derived Dark Rule", "body": "Le mode sombre redéfinit les mêmes tokens sous `.dark` ; aucun composant n'a sa propre palette sombre. Une couleur codée en dur dans un composant doit avoir sa variante `.dark` à côté.", "section": "colors" },
+      { "name": "The Stencil Marking Rule", "body": "Le monospace est réservé aux marquages de la station : codes de module, numéros, clés, dates, stacks. Un marquage se place dans une ligne ou un cadre (lèvre du hublot, plaque, rail), jamais comme surtitre au-dessus d'un titre.", "section": "typography" },
+      { "name": "The Hairline Rule", "body": "Tout contour fait 1px, même sur les diagonales des biseaux (le biseau intérieur est réduit de 0,586px pour garder l'épaisseur). Le seul trait plus épais est le repère de 2px sous le lien de navigation actif.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** construire chaque nouvelle surface à partir des tokens de station (`--hull`, `--panel`, `--ink`, `--line`, `--signal`…) et laisser `.dark` les redéfinir.",
+      "**Do** tracer les contours en 1px et biseauter les conteneurs et boutons avec les primitives `.chamfer` / `.hatch-btn` (coupes de 5, 8, 10, 14 ou 22px).",
+      "**Do** numéroter les modules (MOD-xx) et les relier par une bande d'amarrage ; garder le numéro de module dans la navigation.",
+      "**Do** limiter le texte courant à 62ch et utiliser Martian Mono uniquement pour les marquages, codes, dates et stacks.",
+      "**Do** animer avec la courbe `cubic-bezier(0.16, 1, 0.3, 1)` et fournir une variante `prefers-reduced-motion` à chaque transition de forme ou de position.",
+      "**Do** séparer les entrées d'une liste par des traits d'1px plutôt que par des cartes."
+    ],
+    "donts": [
+      "**Don't** arrondir un coin : `--ui-radius` reste à 0, y compris pour les composants Nuxt UI.",
+      "**Don't** utiliser de dégradé, de lueur, d'ombre portée ou de flou d'arrière-plan.",
+      "**Don't** introduire un second accent ni remplir une surface au repos avec le cyan signal.",
+      "**Don't** placer un marquage pochoir en surtitre au-dessus d'un titre ; le marquage vit dans une ligne, une plaque ou un cadre.",
+      "**Don't** reprendre l'ancien habillage Nuxt UI (cartes arrondies, palette `brand`) sur une page migrée."
+    ]
+  }
+}

@@ -1,74 +1,46 @@
 <script setup lang="ts">
-import type { ButtonProps, PageFeatureProps } from "@nuxt/ui";
-
-
 const experienceFiles = import.meta.glob('~/data/experiences/*.json', { eager: true })
 const testimonialFiles = import.meta.glob('~/data/testimonials/*.json', { eager: true })
 
-const localPath = useLocalePath()
+const localePath = useLocalePath()
 const { t, locale } = useI18n()
-const links = ref<ButtonProps[]>([
-  {
-    label: t('home.hero.links.contact'),
-    to: localPath("/#contact"),
-  },
-  {
-    label: t('home.hero.links.projects'),
-    to: localPath("/projets"),
-    color: "neutral",
-    variant: "subtle",
-    trailingIcon: "ri-arrow-right-line",
-  },
-]);
+const { data: projects } = await useProjects()
 
-const skills: PageFeatureProps[] = [
-  {
-    title: t('home.skills.items.backend.title'),
-    orientation: "vertical",
-    description: t('home.skills.items.backend.description'),
-    icon: "ri-server-line",
-  },
-  {
-    title: t('home.skills.items.frontend.title'),
-    orientation: "vertical",
-    description: t('home.skills.items.frontend.description'),
-    icon: "ri-window-line",
-  },
-  {
-    title: t('home.skills.items.design.title'),
-    orientation: "vertical",
-    description: t('home.skills.items.design.description'),
-    icon: "ri-layout-line",
-  },
-  {
-    title: t('home.skills.items.architecture.title'),
-    orientation: "vertical",
-    description: t('home.skills.items.architecture.description'),
-    icon: "ri-line-chart-line",
-  },
-  {
-    title: t('home.skills.items.database.title'),
-    orientation: "vertical",
-    description: t('home.skills.items.database.description'),
-    icon: "ri-database-2-line",
-  },
-  {
-    title: t('home.skills.items.tools.title'),
-    orientation: "vertical",
-    description: t('home.skills.items.tools.description'),
-    icon: "ri-tools-line",
-  },
-];
+useSectionSpy(['hero', 'competences', 'projets', 'experiences', 'temoignages', 'contact'])
 
-const experiences = computed(() => {
-  const path = `/data/experiences/${locale.value}.json`
-  return (experienceFiles[path] as any)?.default || []
-})
+// L'accroche est découpée en phrases : une ligne par phrase, point final en repère cyan.
+const taglineParts = computed(() =>
+  t('home.hero.title')
+    .split(/(?<=\.)\s+/)
+    .map(sentence => sentence.replace(/\.$/, '')),
+)
 
-const testimonials = computed(() => {
-  const path = `/data/testimonials/${locale.value}.json`
-  return (testimonialFiles[path] as any)?.default || []
-})
+const skills = computed(() => ['backend', 'frontend', 'design', 'architecture', 'database', 'tools'].map(key => ({
+  key,
+  title: t(`home.skills.items.${key}.title`),
+  description: t(`home.skills.items.${key}.description`),
+})))
+
+function pick<T>(files: Record<string, unknown>, folder: string): T[] {
+  const entry = Object.entries(files).find(([path]) => path.endsWith(`/data/${folder}/${locale.value}.json`))
+  return ((entry?.[1] as { default?: T[] })?.default) ?? []
+}
+
+const experiences = computed(() =>
+  pick<Experience>(experienceFiles, 'experiences').map(experience => ({
+    ...experience,
+    // Une date sans fin chiffrée (« En cours », « Aujourd'hui », « Present »…) = poste actuel.
+    ongoing: !/\d{2}\/\d{4}\s*$/.test(experience.date),
+  })),
+)
+const testimonials = computed(() => pick<Testimonial>(testimonialFiles, 'testimonials'))
+
+// Toujours deux lettres : initiales du prénom et du nom, ou deux premières lettres d'un nom seul.
+const initials = (name: string) => {
+  const parts = name.trim().split(/\s+/)
+  return (parts.length > 1 ? parts[0]![0]! + parts[1]![0]! : parts[0]!.slice(0, 2)).toUpperCase()
+}
+const pad = (n: number) => String(n).padStart(2, '0')
 
 useSeoMeta({
   title: 'Haritina Jiovanny | Développeur Full-Stack Laravel & Nuxt Expert',
@@ -85,67 +57,171 @@ useSeoMeta({
 </script>
 
 <template>
-  <UPage class="scroll-smooth">
-    <UPageHero id="hero" :title="$t('home.hero.title')" :headline="$t('home.hero.subtitle')"
-      :description="$t('home.hero.description')" :links="links" :ui="{
-        title: 'text-left sm:text-center text-4xl',
-        description: 'text-left sm:text-center',
-        headline: 'justify-start sm:justify-center',
-        links: 'justify-start sm:justify-center'
-      }">
-      <UMarquee>
-        <img src="/images/logos/vuejs.png" alt="Logo Vue.js" width="120" />
-        <img src="/images/logos/laravel.png" alt="Logo Laravel" width="120" />
-        <img src="/images/logos/nuxt.png" alt="Logo Nuxt" width="120" />
-        <img src="/images/logos/vuetify.png" alt="Logo Vuetify" width="120" />
-        <img src="/images/logos/tailwind.png" alt="Logo Tailwind CSS" width="120" />
-      </UMarquee>
-    </UPageHero>
-    <UPageSection id="competences" class="border-y border-muted" :title="$t('home.skills.title')"
-      :headline="$t('home.skills.subtitle')" :description="$t('home.skills.description')" :features="skills" :ui="{
-        title: 'text-left sm:text-center text-4xl',
-        description: 'text-left sm:text-center',
-        headline: 'justify-start sm:justify-center',
-      }"></UPageSection>
-    <SectionsProjectSections />
-    <UPageSection id="experiences" :title="$t('home.experiences.title')" :headline="$t('home.experiences.subtitle')"
-      :description="$t('home.experiences.description')" :ui="{
-        title: 'text-left sm:text-center text-4xl',
-        description: 'text-left sm:text-center',
-        headline: 'justify-start sm:justify-center',
-        links: 'justify-start sm:justify-center'
-      }">
-      <UChangelogVersions :indicator-motion="{ damping: 30, restDelta: 0.001 }">
-        <UChangelogVersion :ui="{
-          date: 'text-wrap',
-          description: 'whitespace-pre-line'
-        }" v-for="experience in experiences" :key="experience.id"
-          :title="experience.company ? `${experience.company} - ${experience.position}` : experience.position"
-          :badge="{ label: experience.contract, color: 'neutral', variant: 'soft' }" :description="experience.project"
-          :date="experience.date" />
-      </UChangelogVersions>
-    </UPageSection>
-    <UPageSection id="temoignages" :title="$t('home.testimonials.title')" :headline="$t('home.testimonials.subtitle')"
-      :description="$t('home.testimonials.description')" :ui="{
-        title: 'text-left sm:text-center text-4xl',
-        description: 'text-left sm:text-center',
-        headline: 'justify-start sm:justify-center',
-        links: 'justify-start sm:justify-center'
-      }">
-      <UMarquee pause-on-hover :overlay="false" :ui="{ root: '[--gap:--spacing(4)]', content: 'w-auto py-1' }">
-        <div v-for="testimonial in testimonials" :key="testimonial.id">
-          <UPageCard variant="soft" :description="testimonial.content" :ui="{
-            description: 'before:content-[open-quote] after:content-[close-quote] line-clamp-3'
-          }" class="w-120 shrink-0 h-full ">
-            <template #footer>
-              <UUser size="xl" :name="testimonial.name" :description="`${testimonial.role} - ${testimonial.company}`"
-                :avatar="{ alt: testimonial.name }" :ui="{ description: 'line-clamp-1' }" />
-            </template>
-          </UPageCard>
+  <div class="hull-grid">
+    <!-- MOD-00 · Accueil : plaque d'identité + hublot -->
+    <section id="hero" aria-labelledby="hero-title" class="border-b border-(--line)">
+      <div class="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 pt-6 pb-14 sm:pt-10 lg:pt-16 lg:pb-20">
+        <div class="grid gap-7 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-10 items-start">
+          <div class="order-2 lg:order-1 lg:pt-10 min-w-0 flex flex-col">
+            <h1 id="hero-title" class="order-1 text-[clamp(2.25rem,3.6vw,3.25rem)] font-semibold leading-[1.04] tracking-[-0.025em]">
+              <span v-for="(part, i) in taglineParts" :key="i" class="block">{{ part }}<span class="text-(--signal)">.</span></span>
+            </h1>
+            <p class="order-3 lg:order-2 mt-7 measure text-lg text-(--ink-2) leading-relaxed text-pretty">
+              {{ t('home.hero.description') }}
+            </p>
+
+            <div class="order-2 lg:order-3 mt-6 lg:mt-9 flex flex-wrap gap-3">
+              <NuxtLink :to="localePath('/#contact')" class="hatch-btn hatch-btn-primary">
+                {{ t('home.hero.links.contact') }}
+                <UIcon name="lucide-arrow-down-right" class="size-4" />
+              </NuxtLink>
+              <NuxtLink :to="localePath('/projets')" class="hatch-btn hatch-btn-secondary">
+                {{ t('home.hero.links.projects') }}
+                <UIcon name="lucide-arrow-right" class="size-4" />
+              </NuxtLink>
+            </div>
+
+            <!-- Plaque d'identification -->
+            <dl class="order-4 mt-12 grid grid-cols-[5.5rem_1fr] border-t border-(--line) text-sm">
+              <template v-for="row in [
+                { k: t('home.hero.plate.name'), v: 'Haritina Jiovanny' },
+                { k: t('home.hero.plate.role'), v: t('home.hero.plate.roleValue') },
+                { k: t('home.hero.plate.stack'), v: 'Laravel · Vue · Nuxt' },
+                { k: t('home.hero.plate.base'), v: 'Madagascar' },
+              ]" :key="row.k">
+                <dt class="stencil py-2.5 border-b border-(--line) self-stretch flex items-center">{{ row.k }}</dt>
+                <dd class="py-2.5 border-b border-(--line) font-medium">{{ row.v }}</dd>
+              </template>
+            </dl>
+          </div>
+
+          <div class="order-1 lg:order-2 min-w-0">
+            <StationPorthole :projects="projects ?? []" />
+          </div>
         </div>
-      </UMarquee>
-    </UPageSection>
-    <USeparator />
+      </div>
+    </section>
+
+    <!-- MOD-01 · Compétences -->
+    <section id="competences" aria-labelledby="competences-title" class="scroll-mt-20">
+      <StationDockBand from="00" to="01" />
+      <div class="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 pb-24">
+        <StationModuleHeading code="01" heading-id="competences-title" :title="t('home.skills.title')" :description="t('home.skills.description')" />
+
+        <div class="chamfer mt-14" style="--cut: 22px">
+          <dl class="spec-table">
+            <div v-for="skill in skills" :key="skill.key" class="spec-row grid gap-2 md:grid-cols-12 md:gap-8 px-6 py-5 sm:px-8">
+              <dt class="md:col-span-4 text-lg font-semibold leading-snug">{{ skill.title }}</dt>
+              <dd class="md:col-span-8 measure text-(--ink-2) leading-relaxed text-pretty">{{ skill.description }}</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOD-02 · Projets -->
+    <SectionsProjectSections />
+
+    <!-- MOD-03 · Parcours : journal de bord -->
+    <section id="experiences" aria-labelledby="experiences-title" class="scroll-mt-20 bg-(--panel) border-y border-(--line)">
+      <StationDockBand from="02" to="03" />
+      <div class="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 pb-24">
+        <StationModuleHeading code="03" heading-id="experiences-title" :title="t('home.experiences.title')" :description="t('home.experiences.description')" />
+
+        <ol class="logbook mt-14">
+          <li
+            v-for="(experience, i) in experiences"
+            :key="experience.id"
+            class="log-entry grid gap-3 md:grid-cols-12 md:gap-8 py-8"
+          >
+            <div class="md:col-span-3 flex md:flex-col gap-x-4 gap-y-2 flex-wrap pl-8 md:pl-0">
+              <span class="log-node" :class="{ 'is-ongoing': experience.ongoing }" aria-hidden="true" />
+              <span class="stencil text-(--ink-2)">LOG-{{ pad(experiences.length - i) }}</span>
+              <span class="font-mono text-xs tabular-nums inline-flex items-center gap-2" :class="experience.ongoing ? 'text-(--signal)' : 'text-(--ink)'">
+                <span v-if="experience.ongoing" class="size-1.5 bg-(--signal)" aria-hidden="true" />{{ experience.date }}
+              </span>
+            </div>
+            <div class="md:col-span-9 pl-8 md:pl-0">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <h3 class="text-xl font-semibold leading-tight">{{ experience.position }}</h3>
+                <span class="tag">{{ experience.contract }}</span>
+              </div>
+              <p v-if="experience.company" class="mt-1 text-(--ink-2) font-medium">{{ experience.company }}</p>
+              <p class="mt-3 measure text-(--ink-2) leading-relaxed whitespace-pre-line text-pretty">{{ experience.project }}</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- MOD-04 · Témoignages : transmissions reçues -->
+    <section id="temoignages" aria-labelledby="temoignages-title" class="scroll-mt-20">
+      <StationDockBand from="03" to="04" />
+      <div class="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 pb-24">
+        <StationModuleHeading code="04" heading-id="temoignages-title" :title="t('home.testimonials.title')" :description="t('home.testimonials.description')" />
+
+        <ul class="mt-14 grid gap-4 md:grid-cols-2 xl:grid-cols-3 items-start">
+          <li
+            v-for="(testimonial, i) in testimonials"
+            :key="testimonial.id"
+            class="chamfer chamfer-sm chamfer-hull"
+            :class="{ 'xl:col-span-2': i === 0 }"
+          >
+            <figure class="p-6 sm:p-7">
+              <UIcon name="ri-double-quotes-l" class="size-5 text-(--signal)" aria-hidden="true" />
+              <blockquote class="mt-4 leading-relaxed text-pretty" :class="i === 0 ? 'text-xl xl:text-2xl font-medium leading-snug' : 'text-[1.0625rem]'">
+                {{ testimonial.content }}
+              </blockquote>
+              <figcaption class="mt-6 pt-4 border-t border-(--line) flex items-center gap-3">
+                <span class="chamfer chamfer-xs grid size-10 shrink-0 place-items-center font-mono text-xs text-(--ink)" aria-hidden="true">
+                  {{ initials(testimonial.name) }}
+                </span>
+                <span class="min-w-0">
+                  <span class="block font-semibold leading-tight">{{ testimonial.name }}</span>
+                  <span class="block text-sm text-(--ink-2) leading-snug">{{ testimonial.role }} · {{ testimonial.company }}</span>
+                </span>
+              </figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MOD-05 · Contact -->
     <ContactSection />
-  </UPage>
+  </div>
 </template>
+
+<style scoped>
+/* Tableau de spécifications : une ligne par système, traits 1px */
+.spec-row + .spec-row {
+  border-top: 1px solid var(--line);
+}
+
+/* Journal de bord : rail vertical 1px, nœuds carrés */
+.logbook {
+  position: relative;
+  border-top: 1px solid var(--line);
+}
+.log-entry {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+.log-entry > div:first-child { position: relative; }
+.log-node {
+  position: absolute;
+  left: 0;
+  top: 0.2rem;
+  width: 9px;
+  height: 9px;
+  background: var(--hull);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.log-node.is-ongoing {
+  background: var(--signal);
+  box-shadow: none;
+}
+@media (min-width: 768px) {
+  .log-node { display: none; }
+}
+</style>
