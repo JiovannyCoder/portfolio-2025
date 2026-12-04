@@ -13,7 +13,9 @@
       "light": "Light theme",
       "dark": "Dark theme",
       "language": "Language",
-      "top": "Back to top"
+      "top": "Back to top",
+      "rail": "Station navigation",
+      "settings": "Settings"
     }
   },
   "home": {
@@ -37,7 +39,9 @@
         "view": "View",
         "caseStudy": "Case study",
         "live": "Live site",
-        "noImage": "Preview unavailable"
+        "noImage": "Preview unavailable",
+        "prev": "Previous project",
+        "next": "Next project"
       }
     },
     "skills": {

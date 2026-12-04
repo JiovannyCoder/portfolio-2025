@@ -1,10 +1,15 @@
 <script setup lang="ts">
 /**
  * Hublot du module 00 : cadre octogonal qui montre un projet à la fois.
- * Le rail de vignettes numérotées (tablist) pilote le hublot ; changer de projet
+ * Le rail de vignettes numérotées (tablist) pilote le hublot ; en mode `compact`,
+ * des flèches précédent/suivant le remplacent. Changer de projet
  * ouvre un iris octogonal depuis le centre (fondu simple en mouvement réduit).
  */
-const props = defineProps<{ projects: Project[] }>()
+const props = defineProps<{
+  projects: Project[]
+  /** Hublot réduit (hero en second plan) : pas de rail de vignettes ni de console, flèches précédent/suivant */
+  compact?: boolean
+}>()
 const { t } = useI18n()
 const localePath = useLocalePath()
 
@@ -43,12 +48,14 @@ function onKey(e: KeyboardEvent) {
       <span class="stencil tabular-nums">{{ t('home.hero.viewer.view') }} <span class="text-(--signal-text)">{{ pad(index + 1) }}</span> / {{ pad(total) }}</span>
     </div>
 
-    <div class="porthole-row">
+    <div class="porthole-row" :class="{ 'is-compact': compact }">
       <div
         id="porthole-panel"
-        role="tabpanel"
-        :aria-labelledby="`porthole-tab-${index}`"
+        :role="compact ? 'group' : 'tabpanel'"
+        :aria-labelledby="compact ? undefined : `porthole-tab-${index}`"
+        :aria-label="compact ? `${pad(index + 1)} / ${pad(total)} · ${current.name}` : undefined"
         class="porthole"
+        :class="{ 'is-compact': compact }"
       >
         <span class="rim2" aria-hidden="true" />
         <span class="tick tick-t" aria-hidden="true" />
@@ -81,6 +88,7 @@ function onKey(e: KeyboardEvent) {
 
       <!-- Rail de vignettes numérotées -->
       <div
+        v-if="!compact"
         role="tablist"
         aria-orientation="vertical"
         :aria-label="t('home.hero.viewer.label')"
@@ -110,8 +118,33 @@ function onKey(e: KeyboardEvent) {
       </div>
     </div>
 
+    <!-- Version compacte : légende, étude de cas, flèches précédent/suivant, jauge -->
+    <div v-if="compact" class="mini-console mt-3">
+      <div class="flex items-center gap-3">
+        <div class="min-w-0 flex-1">
+          <p class="stencil text-(--signal-text)">MOD-02/{{ pad(index + 1) }}</p>
+          <p class="mt-1 flex flex-wrap items-baseline gap-x-3">
+            <span class="text-lg font-semibold leading-tight" aria-live="polite">{{ current.name }}</span>
+            <NuxtLink :to="localePath(`/projets/${current.slug}`)" class="inline-flex items-center gap-1 text-sm font-medium text-(--ink-2) hover:text-(--signal-text) underline-offset-4 hover:underline">
+              {{ t('home.hero.viewer.caseStudy') }}
+              <UIcon name="lucide-arrow-right" class="size-4" />
+            </NuxtLink>
+          </p>
+        </div>
+        <button type="button" class="step-btn chamfer chamfer-xs chamfer-hull" :aria-label="t('home.hero.viewer.prev')" @click="select(index - 1)">
+          <UIcon name="lucide-arrow-left" class="size-4" />
+        </button>
+        <button type="button" class="step-btn chamfer chamfer-xs chamfer-hull" :aria-label="t('home.hero.viewer.next')" @click="select(index + 1)">
+          <UIcon name="lucide-arrow-right" class="size-4" />
+        </button>
+      </div>
+      <div class="gauge mt-3" aria-hidden="true">
+        <span v-for="(p, i) in projects" :key="p.slug" :class="{ 'is-on': i === index }" />
+      </div>
+    </div>
+
     <!-- Console du projet actif : plaque d'identification, fiche, commandes, jauge de position -->
-    <div class="console chamfer chamfer-sm chamfer-hull mt-3">
+    <div v-else class="console chamfer chamfer-sm chamfer-hull mt-3">
       <div class="console-grid">
         <div class="id-plate" aria-hidden="true">
           <span class="stencil leading-none">MOD-02</span>
@@ -172,11 +205,31 @@ function onKey(e: KeyboardEvent) {
   gap: 0.75rem;
 }
 @media (min-width: 640px) {
-  .porthole-row {
+  .porthole-row:not(.is-compact) {
     grid-template-columns: minmax(0, 1fr) 4.75rem;
     align-items: stretch;
   }
 }
+.porthole.is-compact {
+  --c: 32px;
+  --rim: 11px;
+  aspect-ratio: 16 / 10;
+}
+.mini-console .gauge {
+  margin: 0;
+  padding: 0;
+}
+.step-btn {
+  --chamfer-line: var(--line-strong);
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  color: var(--ink-2);
+}
+.step-btn:hover { --chamfer-line: var(--signal); color: var(--signal-text); }
+.step-btn:focus-visible { outline: none; --chamfer-line: var(--signal); --chamfer-fill: var(--panel); }
 
 .porthole {
   --c: 44px;

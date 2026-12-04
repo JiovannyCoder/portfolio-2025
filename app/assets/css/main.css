@@ -97,7 +97,7 @@
 
 /* ---------- Browser surfaces ---------- */
 html {
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 1.5rem;
   -webkit-text-size-adjust: 100%;
 }
 body {

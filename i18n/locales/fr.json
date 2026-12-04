@@ -13,7 +13,9 @@
       "light": "Thème clair",
       "dark": "Thème sombre",
       "language": "Langue",
-      "top": "Retour en haut"
+      "top": "Retour en haut",
+      "rail": "Navigation de la station",
+      "settings": "Réglages"
     }
   },
   "home": {
@@ -37,7 +39,9 @@
         "view": "Vue",
         "caseStudy": "Étude de cas",
         "live": "Site en ligne",
-        "noImage": "Aperçu indisponible"
+        "noImage": "Aperçu indisponible",
+        "prev": "Projet précédent",
+        "next": "Projet suivant"
       }
     },
     "skills": {
